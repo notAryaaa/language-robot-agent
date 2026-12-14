@@ -1,0 +1,17 @@
+# Central configuration. Command-line flags can override individual values.
+
+sim:
+  seed: 0                 # base seed for scene randomisation (reproducible runs)
+  min_blocks: 3
+  max_blocks: 6
+  # Honesty flag: when true, a fixed constraint "glues" the block to the hand once the
+  # gripper has closed around it. Off by default; real friction grasping is used instead.
+  assisted_grasp: false
+  realtime_gui: true      # in GUI mode, slow the simulation down to real time
+
+agent:
+  # Which LLM drives the robot: gemini (cloud, key in .env) or ollama (local, e.g. llama3.2).
+  provider: gemini
+  model: gemini-3.5-flash-lite
+  ollama_url: http://localhost:11434
+  max_steps: 20           # hard limit on LLM calls per instruction
